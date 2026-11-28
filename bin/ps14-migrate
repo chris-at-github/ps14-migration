@@ -16,7 +16,7 @@
 #   MIGRATION_CHECK_URLS     URLs (paths) checked after the migration, e.g. "/de/ /en/"
 #
 # Steps: pre SQL (package, project) -> schema update (add/change, without backend login) -> upgrade wizards
-# -> post SQL (package, project) -> cache flush -> marker in sys_registry -> checks. Log: var/log/migration-<date>.log
+# -> post SQL (package, project) -> reference index -> cache flush -> marker in sys_registry -> checks. Log: var/log/migration-<date>.log
 #
 # "extension:setup" is deliberately not called: it also applies column changes that are excluded here.
 
@@ -138,6 +138,11 @@ typo3 upgrade:run --no-interaction || fail "upgrade wizards failed"
 step "Post SQL"
 run_sql_directory "${PACKAGE_DIR}/Resources/Private/Sql/post"
 run_sql_directory "${CONFIG_DIR}/sql/post"
+
+# Reference index: renamed tables and changed relations (e.g. tablenames of file references) leave the index of the
+# old project outdated
+step "Reference index"
+typo3 referenceindex:update || fail "reference index update failed"
 
 # Finish
 step "Cache"

@@ -39,6 +39,7 @@ ddev composer remove --dev ps14/ps14_migration
 | `ps14Migration_downloadsMigration` | ps14_downloads 12.x: CType `ps14_downloads` → `uploads` (ps14_downloads v14), Dateien `tx_foundation_file` → `media`, Beschreibung und Größe eingeschaltet |
 | `ps14Migration_addressMigration` | ps14_foundation 2.x / tt_address 9 → ps14_address v14: Felder `tx_foundation_*` → `tx_address_*`, YouTube → `youtubechannel`, Öffnungszeiten → `tx_address_openinghours` (gleiche UIDs), Plugin `ps14foundation_addressrecord` → CType `ps14_address` inkl. FlexForm; nur wenn ps14_address installiert ist |
 | Post-SQL `0010`, `0020` | entfernt `tx_foundation_pages_content_mm` und `pages.url` (nach den Wizards) |
+| `referenceindex:update` | baut den Referenzindex neu auf (nach dem Post-SQL), damit er umbenannte Tabellen und geänderte Relationen kennt |
 
 Nach einem erfolgreichen Lauf steht ein Eintrag in `sys_registry`
 (`ps14_migration`/`completed`); ein zweiter Lauf bricht ab (`--force` zum
