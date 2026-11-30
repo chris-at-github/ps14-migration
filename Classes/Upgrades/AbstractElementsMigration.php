@@ -141,7 +141,11 @@ abstract class AbstractElementsMigration extends AbstractMigration
 
     protected function isAvailable(): bool
     {
+        // The columns of the source are checked too: a database without the v12 structure has the table, but not
+        // its columns
         return $this->tableExists(self::SOURCE_TABLE)
+            && $this->columnExists(self::SOURCE_TABLE, 'foreign_uid')
+            && $this->columnExists(self::SOURCE_TABLE, 'deleted')
             && $this->tableExists($this->getTargetTable())
             && $this->columnExists('tt_content', $this->getCollectionField());
     }
